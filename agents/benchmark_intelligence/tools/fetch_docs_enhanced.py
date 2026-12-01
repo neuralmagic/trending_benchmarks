@@ -207,7 +207,8 @@ def fetch_github_pdf(
                         "requires_pdf_parsing": True
                     }
                 }
-        except:
+        except Exception as e:
+            logger.debug(f"PDF probe failed for {url}: {e}")
             continue
 
     # Use Google search as fallback
